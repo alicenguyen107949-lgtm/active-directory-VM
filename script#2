@@ -6,7 +6,7 @@ $departments = @("IT", "Accounting", "Sales", "Management", "Marketing")
 #2. Grab all users directly inside _EMPLOYEES 
 $users = Get-ADUser -Filter * -SearchBase $parentOU -SearchScope OneLevel
 
-#3. Create the 5 department OUs if they don't exist yet
+#3. Create the 5 department OUs
 foreach ($dept in $departments) {
     $ouPath = "OU=$dept,$parentOU"
     if (-not (Get-ADOrganizationalUnit -Filter "DistinguishedName -eq '$ouPath'")) {
