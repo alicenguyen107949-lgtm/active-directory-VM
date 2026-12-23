@@ -1,16 +1,17 @@
 #Put 25 users in 5 OUs
 #1. Settings
-$parentOU = "OU=_EMPLOYEES,DC=domain,DC=com"
-$departments = @("IT", "Accounting", "Sales", "Management", "Marketing")
+$sourceOU    = "OU=_EMPLOYEES,DC=domain,DC=com"
+$targetParent = "OU=_OU,DC=domain,DC=com"
+$departments = @("IT", "Marketing", "Sales", "Management", "Accounting")
 
-#2. Grab all users directly inside _EMPLOYEES 
-$users = Get-ADUser -Filter * -SearchBase $parentOU -SearchScope OneLevel
+#2. Grab all users inside _EMPLOYEES
+$users = Get-ADUser -Filter * -SearchBase $sourceOU -SearchScope OneLevel
 
-#3. Move the users across the 5 OUs evenly
+#3. Move the users evenly into your _OU department folders
 $i = 0
 foreach ($user in $users) {
     $targetDept = $departments[$i % $departments.Count]
-    $targetOU = "OU=$targetDept,$parentOU"
+    $targetOU   = "OU=$targetDept,$targetParent"
 
     Write-Host "Moving $($user.SamAccountName) -> $targetDept"
     Move-ADObject -Identity $user.DistinguishedName -TargetPath $targetOU
