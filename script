@@ -1,0 +1,32 @@
+#Referenced Josh Madakor's AD_PS script
+#1. Basic settings
+$password = "Password123"
+$ouPath = "OU=_EMPLOYEES,DC=corp,DC=local"
+$totalUsers = 25
+
+#2. Lists of names to pick from
+$FirstNames = @("Ryan", "Alice", "Becca", "Jason", "Mads", "Rise", "Maya", "Adachi", "Juliana", "Drake", "Scott")
+$LastNames  = @("Smith", "Derulo", "Mikkleson", "Gosling", "Jones", "Garcia", "Miller", "Kujikawa", "Lopez", "Wilson", "Pilgrim")
+
+#3. Convert the password so AD accepts it
+$securePassword = ConvertTo-SecureString $password -AsPlainText -Force
+
+#4. Loop to create the users
+for ($i = 1; $i -le $totalUsers; $i++) {
+    $First = Get-Random -InputObject $firstNames
+    $Last = Get-Random -InputObject $lastNames
+    $username = "$First.$Last$i".ToLower()
+
+    Write-Host "Creating user: $username"
+
+    New-ADUser -Name "$First $Last $i" `
+               -GivenName $First `
+               -Surname $Last `
+               -SamAccountName $username `
+               -AccountPassword $securePassword `
+               -Path $ouPath `
+               -Enabled $true `
+               -ChangePasswordAtLogon $true
+}
+
+Write-Host "Finished!"
