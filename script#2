@@ -1,0 +1,31 @@
+#Put 25 users in 5 OUs
+#1. Settings
+$parentOU = "OU=_EMPLOYEES,DC=domain,DC=com"
+$departments = @("IT", "Accounting", "Sales", "Management", "Marketing")
+
+#2. Grab all users directly inside _EMPLOYEES 
+$users = Get-ADUser -Filter * -SearchBase $parentOU -SearchScope OneLevel
+
+#3. Create the 5 department OUs if they don't exist yet
+foreach ($dept in $departments) {
+    $ouPath = "OU=$dept,$parentOU"
+    if (-not (Get-ADOrganizationalUnit -Filter "DistinguishedName -eq '$ouPath'")) {
+        Write-Host "Creating OU: $dept" -ForegroundColor Cyan
+        New-ADOrganizationalUnit -Name $dept -Path $parentOU
+    }
+}
+
+#4. Move the users across the 5 OUs evenly
+$i = 0
+foreach ($user in $users) {
+    $targetDept = $departments[$i % $departments.Count]
+    $targetOU = "OU=$targetDept,$parentOU"
+
+    Write-Host "Moving $($user.SamAccountName) -> $targetDept"
+    Move-ADObject -Identity $user.DistinguishedName -TargetPath $targetOU
+    Set-ADUser -Identity $user.SamAccountName -Department $targetDept
+
+    $i++
+}
+
+Write-Host "Done!"
