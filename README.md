@@ -1,9 +1,9 @@
 # active-directory-virtualbox
-Virtualized Windows Server 2019 Active Directory &amp with a Windows 10 home lab built in Oracle VirtualBox to practice IT help desk administration, Group Policy, and PowerShell automation.
+Virtualized Windows Server 2019 Active Directory with a Windows 10 home lab built in Oracle VirtualBox to practice IT help desk administration, Group Policy, and PowerShell automation.
 ## Lab Environment
-* **HOST PS:** Windows 11 Home
+* **HOST OS:** Windows 11 Home
 * **Hypervisor:** Oracle VirtualBox
-* **Domain Controller:** Windows Sever 2019 ('corp.local' - AD DS, DNS)
+* **Domain Controller:** Windows Server 2019 ('domain.com' - AD DS, DNS)
 * **Client Workstation:** Windows 10
 * **Networking:** Isolated internal/NAT network configuration for lab traffic
 
@@ -11,23 +11,24 @@ Virtualized Windows Server 2019 Active Directory &amp with a Windows 10 home lab
 * **Active Directory Domain Services (AD DS):** Promoted Windows Server 2019 to a Domain Controller and configured DNS forwarders and domain resolution.
 * **Organizational Structure:** Created Organizational Units (OUs), including `OU=_EMPLOYEES`, and organized domain users and security groups.
 * **Bulk User Provisioning (PowerShell):** Wrote my own PowerShell script (adapted from Josh Madakor's [AD_PS](https://github.com/joshmadakor1/AD_PS) repository) to automatically generate 25 test user accounts in AD with temporary passwords and `-ChangePasswordAtLogon` enabled.
-* **Group Policy Objects (GPOs):** Configured and applied basic security and user policies to the domain-joined Windows 11 client.
+* **Group Policy Objects (GPOs):** Configured and applied basic security and user policies to the domain-joined Windows 10 client.
 * **Simulated IT Help Desk Scenarios:** Practiced account lockouts, password resets, group membership changes, and network connectivity checks (`ping`, `ipconfig`, `nslookup`).
 
 ## Troubleshooting Highlight #1: Hyper-V / VBS Conflict on Windows Home
-- **Issue:** VirtualBox experienced significant slowdown (the green turtle icon had a red bar) and OS installation keeps freezing, preventing the virtual machines from running properly.
+- **Issue:** VirtualBox experienced significant slowdown (the green turtle icon had a red bar) and OS installation kept freezing, preventing the virtual machines from running properly.
 - **Diagnosis:** Identified that Windows Home's Virtualization-Based Security (VBS) and Hyper-V were running in the background and locking hardware virtualization at the UEFI level.
 - **Resolution:** Opened Windows Features via the Run dialog (`Win + R` → `optionalfeatures`) to disable Windows virtualization features (such as Virtual Machine Platform / Hyper-V), then ran Microsoft's `DG_Readiness_Tool` to clear the UEFI VBS lock and rebooted to restore native hardware acceleration.
 - **Skills Demonstrated:** Windows system administration, GUI/command-line troubleshooting, UEFI/VBS configuration, and hypervisor optimization.
 
-## Troubleshooting Hightlight #2: Missing Virtual Hard Disk (VERR_FILE_NOT_FOUND)
+## Troubleshooting Highlight #2: Missing Virtual Hard Disk (VERR_FILE_NOT_FOUND)
 
 - **Issue:** VirtualBox failed to access the virtual hard disk when testing first lab (`ITHomeLab.vdi`), preventing the virtual machine from starting.
 - **Diagnosis:** Identified the `VERR_FILE_NOT_FOUND` error and used PowerShell to verify the expected file path and recursively search the host drive for existing `.vdi` files.
 - **Resolution:** Removed the inaccessible virtual hard disk attachment and configured a replacement virtual disk for OS installation.
 - **Skills Demonstrated:** PowerShell fundamentals, file system navigation, file path verification, error analysis, and virtual storage management.
 - 
-## PowerShell Commands Used for Troubleshooting
+**PowerShell Commands Used for Troubleshooting:**
+  
 **Verified whether the virtual hard disk existed at its expected location:**
 ```powershell
 Test-Path "C:\Users\<username>\VirtualBox VMs\ITHomeLab\ITHomeLab.vdi"
