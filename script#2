@@ -7,7 +7,7 @@ $departments = @("IT", "Marketing", "Sales", "Management", "Accounting")
 #2. Grab all users inside _EMPLOYEES
 $users = Get-ADUser -Filter * -SearchBase $sourceOU -SearchScope OneLevel
 
-#3. Move the users evenly into your _OU department folders
+#3. Move the users evenly into _OU department folders
 $i = 0
 foreach ($user in $users) {
     $targetDept = $departments[$i % $departments.Count]
