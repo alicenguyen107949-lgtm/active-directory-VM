@@ -6,16 +6,7 @@ $departments = @("IT", "Accounting", "Sales", "Management", "Marketing")
 #2. Grab all users directly inside _EMPLOYEES 
 $users = Get-ADUser -Filter * -SearchBase $parentOU -SearchScope OneLevel
 
-#3. Create the 5 department OUs
-foreach ($dept in $departments) {
-    $ouPath = "OU=$dept,$parentOU"
-    if (-not (Get-ADOrganizationalUnit -Filter "DistinguishedName -eq '$ouPath'")) {
-        Write-Host "Creating OU: $dept" -ForegroundColor Cyan
-        New-ADOrganizationalUnit -Name $dept -Path $parentOU
-    }
-}
-
-#4. Move the users across the 5 OUs evenly
+#3. Move the users across the 5 OUs evenly
 $i = 0
 foreach ($user in $users) {
     $targetDept = $departments[$i % $departments.Count]
@@ -28,4 +19,4 @@ foreach ($user in $users) {
     $i++
 }
 
-Write-Host "Done!"
+Write-Host "Done! Moved $($users.Count) users." -ForegroundColor Green
