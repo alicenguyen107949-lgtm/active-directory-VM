@@ -42,7 +42,15 @@ Test-Path "C:\Users\<username>\VirtualBox VMs\ITHomeLab\ITHomeLab.vdi"
 ```
 **Recursively searched the C: drive for virtual hard disk files:**
 ```powershell
-Get-ChildItem -Path C:\ -Filter "*.vdi" -Recurse -ErrorAction SilentlyContinue | Select-Object FullName, Length
+Get-ChildItem -Path C:\ -Filter "*.vdi" -Recurse -ErrorAction SilentlyContinue | Select-Object FullName
 ```
-Used these commands to investigate missing virtual disk files and identify their full file paths and sizes.
+Used these commands to investigate missing virtual disk files and identify their full file paths.
 
+References:
+
+- https://www.youtube.com/watch?v=MHsI8hJmggI 
+- https://github.com/joshmadakor1/AD_PS/blob/master/Generate-Names-Create-Users.ps1
+  
+The initial lab configuration was guided by Josh Madakor's
+tutorial. The original PowerShell script was changed and adapted to
+add 25 test user accounts in the Active Directory environment.
