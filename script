@@ -1,4 +1,5 @@
 #Referenced Josh Madakor's AD_PS script
+#Generates 25 users
 #1. Basic settings
 $password = "Password123"
 $ouPath = "OU=_EMPLOYEES,DC=domain,DC=com"
