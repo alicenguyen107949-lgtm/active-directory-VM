@@ -4,13 +4,18 @@ Virtualized Windows Server 2019 Active Directory with a Windows 10 home lab buil
 * **HOST OS:** Windows 11 Home
 * **Hypervisor:** Oracle VirtualBox
 * **Domain Controller:** Windows Server 2019 ('domain.com' - AD DS, DNS)
-* **Client Workstation:** Windows 10
+* **Client Workstation:** Windows 10 Pro
 * **Networking:** Isolated internal/NAT network configuration for lab traffic
 
 ## Key Configurations and Tasks
 * **Active Directory Domain Services (AD DS):** Promoted Windows Server 2019 to a Domain Controller and configured DNS forwarders and domain resolution.
 * **Organizational Structure:** Created Organizational Units (OUs), including `OU=_EMPLOYEES`, and organized domain users and security groups.
 * **Bulk User Provisioning (PowerShell):** Wrote my own PowerShell script (adapted from Josh Madakor's [AD_PS](https://github.com/joshmadakor1/AD_PS) repository) to automatically generate 25 test user accounts in AD with temporary passwords and `-ChangePasswordAtLogon` enabled.
+* **Automated OU Sorting (PowerShell):** Built a PowerShell script using `Move-ADObject` and `Set-ADUser` to evenly distribute the 25 users from `OU=_EMPLOYEES` into five department OUs under `OU=_OU` (IT, Marketing, Sales, Management, Accounting) + updating each user's `Department` attribute.
+  
+    <img width="474" height="328" alt="Screenshot 2026-12-23 123543" src="https://github.com/user-attachments/assets/45438a0e-24c7-4823-8462-8c44b89edd3a" />
+  <img width="440" height="203" alt="Screenshot 2026-12-23 123633" src="https://github.com/user-attachments/assets/654f0e0e-dbec-45ad-98fb-2f614a96ed91" />
+
 * **Group Policy Objects (GPOs):** Configured and applied basic security and user policies to the domain-joined Windows 10 client.
 * **Simulated IT Help Desk Scenarios:** Practiced account lockouts, password resets, group membership changes, and network connectivity checks (`ping`, `ipconfig`, `nslookup`).
 
@@ -28,7 +33,7 @@ Virtualized Windows Server 2019 Active Directory with a Windows 10 home lab buil
 - **Diagnosis:** Identified the `VERR_FILE_NOT_FOUND` error and used PowerShell to verify the expected file path and recursively search the host drive for existing `.vdi` files.
 - **Resolution:** Removed the inaccessible virtual hard disk attachment and configured a replacement virtual disk for OS installation.
 - **Skills Demonstrated:** PowerShell fundamentals, file system navigation, file path verification, error analysis, and virtual storage management.
-- 
+
 **PowerShell Commands Used for Troubleshooting:**
   
 **Verified whether the virtual hard disk existed at its expected location:**
