@@ -1,5 +1,5 @@
-# active-directory-VM
-Virtualized Windows Server 2019 Active Directory &amp; Windows 10 home lab built in Oracle VirtualBox to practice IT help desk administration, Group Policy, and PowerShell automation.
+# active-directory-virtualbox
+Virtualized Windows Server 2019 Active Directory &amp with a Windows 10 home lab built in Oracle VirtualBox to practice IT help desk administration, Group Policy, and PowerShell automation.
 ## Lab Environment
 * **HOST PS:** Windows 11 Home
 * **Hypervisor:** Oracle VirtualBox
@@ -15,11 +15,10 @@ Virtualized Windows Server 2019 Active Directory &amp; Windows 10 home lab built
 * **Simulated IT Help Desk Scenarios:** Practiced account lockouts, password resets, group membership changes, and network connectivity checks (`ping`, `ipconfig`, `nslookup`).
 
 ## Troubleshooting Highlight #1: Hyper-V / VBS Conflict on Windows Home
-- **Issue:** VirtualBox experienced severe slowdown (the green turtle icon) and OS installation keeps freezing, preventing the virtual machines from running properly.
+- **Issue:** VirtualBox experienced significant slowdown (the green turtle icon had a red bar) and OS installation keeps freezing, preventing the virtual machines from running properly.
 - **Diagnosis:** Identified that Windows Home's Virtualization-Based Security (VBS) and Hyper-V were running in the background and locking hardware virtualization at the UEFI level.
-- **Resolution:** Disabled Windows Hyper-V and Virtual Machine Platform features via `dism.exe` in an elevated Command Prompt, then ran Microsoft's `DG_Readiness_Tool` to clear the UEFI VBS lock and rebooted to restore native hardware acceleration.
-- **Skills Demonstrated:** Windows system administration, command-line troubleshooting (`dism.exe`), UEFI/VBS configuration, and hypervisor optimization.
-
+- **Resolution:** Opened Windows Features via the Run dialog (`Win + R` → `optionalfeatures`) to disable Windows virtualization features (such as Virtual Machine Platform / Hyper-V), then ran Microsoft's `DG_Readiness_Tool` to clear the UEFI VBS lock and rebooted to restore native hardware acceleration.
+- **Skills Demonstrated:** Windows system administration, GUI/command-line troubleshooting, UEFI/VBS configuration, and hypervisor optimization.
 
 ## Troubleshooting Hightlight #2: Missing Virtual Hard Disk (VERR_FILE_NOT_FOUND)
 
@@ -27,8 +26,8 @@ Virtualized Windows Server 2019 Active Directory &amp; Windows 10 home lab built
 - **Diagnosis:** Identified the `VERR_FILE_NOT_FOUND` error and used PowerShell to verify the expected file path and recursively search the host drive for existing `.vdi` files.
 - **Resolution:** Removed the inaccessible virtual hard disk attachment and configured a replacement virtual disk for OS installation.
 - **Skills Demonstrated:** PowerShell fundamentals, file system navigation, file path verification, error analysis, and virtual storage management.
-
-## PowerShell Commands Used for Troubleshooting
+- 
+## Command-Line Tools Used for Troubleshooting
 **Verified whether the virtual hard disk existed at its expected location:**
 ```powershell
 Test-Path "C:\Users\<username>\VirtualBox VMs\ITHomeLab\ITHomeLab.vdi"
