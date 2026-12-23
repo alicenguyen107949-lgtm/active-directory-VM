@@ -8,3 +8,34 @@ Virtualized Windows Server 2019 Active Directory &amp; Windows 10 home lab built
 * **Networking:** Isolated internal/NAT network configuration for lab traffic
 
 ## Key Configurations and Tasks
+* **Active Directory Domain Services (AD DS):** Promoted Windows Server 2019 to a Domain Controller and configured DNS forwarders and domain resolution.
+* **Organizational Structure:** Created Organizational Units (OUs), including `OU=_EMPLOYEES`, and organized domain users and security groups.
+* **Bulk User Provisioning (PowerShell):** Wrote my own PowerShell script (adapted from Josh Madakor's [AD_PS](https://github.com/joshmadakor1/AD_PS) repository) to automatically generate 25 test user accounts in AD with temporary passwords and `-ChangePasswordAtLogon` enabled.
+* **Group Policy Objects (GPOs):** Configured and applied basic security and user policies to the domain-joined Windows 11 client.
+* **Simulated IT Help Desk Scenarios:** Practiced account lockouts, password resets, group membership changes, and network connectivity checks (`ping`, `ipconfig`, `nslookup`).
+
+## Troubleshooting Highlight #1: Hyper-V / VBS Conflict on Windows Home
+- **Issue:** VirtualBox experienced severe slowdown (the green turtle icon) and OS installation keeps freezing, preventing the virtual machines from running properly.
+- **Diagnosis:** Identified that Windows Home's Virtualization-Based Security (VBS) and Hyper-V were running in the background and locking hardware virtualization at the UEFI level.
+- **Resolution:** Disabled Windows Hyper-V and Virtual Machine Platform features via `dism.exe` in an elevated Command Prompt, then ran Microsoft's `DG_Readiness_Tool` to clear the UEFI VBS lock and rebooted to restore native hardware acceleration.
+- **Skills Demonstrated:** Windows system administration, command-line troubleshooting (`dism.exe`), UEFI/VBS configuration, and hypervisor optimization.
+
+
+## Troubleshooting Hightlight #2: Missing Virtual Hard Disk (VERR_FILE_NOT_FOUND)
+
+- **Issue:** VirtualBox failed to access the virtual hard disk when testing first lab (`ITHomeLab.vdi`), preventing the virtual machine from starting.
+- **Diagnosis:** Identified the `VERR_FILE_NOT_FOUND` error and used PowerShell to verify the expected file path and recursively search the host drive for existing `.vdi` files.
+- **Resolution:** Removed the inaccessible virtual hard disk attachment and configured a replacement virtual disk for OS installation.
+- **Skills Demonstrated:** PowerShell fundamentals, file system navigation, file path verification, error analysis, and virtual storage management.
+
+## PowerShell Commands Used for Troubleshooting
+**Verified whether the virtual hard disk existed at its expected location:**
+```powershell
+Test-Path "C:\Users\<username>\VirtualBox VMs\ITHomeLab\ITHomeLab.vdi"
+```
+**Recursively searched the C: drive for virtual hard disk files:**
+```powershell
+Get-ChildItem -Path C:\ -Filter "*.vdi" -Recurse -ErrorAction SilentlyContinue | Select-Object FullName, Length
+```
+Used these commands to investigate missing virtual disk files and identify their full file paths and sizes.
+
