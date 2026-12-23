@@ -15,8 +15,10 @@ Virtualized Windows Server 2019 Active Directory with a Windows 10 home lab buil
 * **Simulated IT Help Desk Scenarios:** Practiced account lockouts, password resets, group membership changes, and network connectivity checks (`ping`, `ipconfig`, `nslookup`).
 
 ## Troubleshooting Highlight #1: Hyper-V / VBS Conflict on Windows Home
-- **Issue:** VirtualBox experienced significant slowdown (the green turtle icon had a red bar) and OS installation kept freezing, preventing the virtual machines from running properly.
-- **Diagnosis:** Identified that Windows Home's Virtualization-Based Security (VBS) and Hyper-V were running in the background and locking hardware virtualization at the UEFI level.
+- **Issue:** VirtualBox experienced significant slowdown and OS installation kept freezing, preventing the virtual machines from running properly.
+- **Diagnosis:** Identified that Windows Home's Virtualization-Based Security (VBS) and Hyper-V were running in the background and locking hardware virtualization at the UEFI level; `VBox.log` confirmed that AMD-V was unavailable because Hyper-V had taken control of it, forcing VirtualBox to fall back to the slower native API (the green turtle icon).
+<img width="466" height="60" alt="Screenshot 2026-12-21 233823" src="https://github.com/user-attachments/assets/8da1a99e-e28c-4ccf-b876-79b2df940275" />
+
 - **Resolution:** Opened Windows Features via the Run dialog (`Win + R` → `optionalfeatures`) to disable Windows virtualization features (such as Virtual Machine Platform / Hyper-V), then ran Microsoft's `DG_Readiness_Tool` to clear the UEFI VBS lock and rebooted to restore native hardware acceleration.
 - **Skills Demonstrated:** Windows system administration, GUI/command-line troubleshooting, UEFI/VBS configuration, and hypervisor optimization.
 
