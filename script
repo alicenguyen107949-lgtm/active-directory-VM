@@ -16,17 +16,20 @@ for ($i = 1; $i -le $totalUsers; $i++) {
     $First = Get-Random -InputObject $firstNames
     $Last = Get-Random -InputObject $lastNames
     $username = "$First.$Last$i".ToLower()
-
-    Write-Host "Creating user: $username"
-
-    New-ADUser -Name "$First $Last $i" `
-               -GivenName $First `
-               -Surname $Last `
-               -SamAccountName $username `
-               -AccountPassword $securePassword `
-               -Path $ouPath `
-               -Enabled $true `
-               -ChangePasswordAtLogon $true
+if (Get-ADUSer -Filter "SamAccountName -eq '$username'"){
+    Write-Host "Skipping $username (already exists)" -ForegroundColor Green
+    }else {
+    $userParams = @{
+               Name = "$First $Last $i"
+               GivenName = $First 
+               Surname = $Last 
+               SamAccountName = $username 
+               AccountPassword = $securePassword 
+               Path = $ouPath 
+               Enabled = $true 
+               ChangePasswordAtLogon = $true
+               }
+        New-ADUser @userParams
 }
 
 Write-Host "Finished!"
