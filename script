@@ -6,29 +6,29 @@ $ouPath = "OU=_EMPLOYEES,DC=domain,DC=com"
 $totalUsers = 25
 
 #2. Lists of names to pick from
-$FirstNames = @("Ryan", "Alice", "Becca", "Jason", "Mads", "Rise", "Maya", "Adachi", "Juliana", "Drake", "Scott")
-$LastNames  = @("Smith", "Derulo", "Mikkleson", "Gosling", "Jones", "Garcia", "Miller", "Kujikawa", "Lopez", "Wilson", "Pilgrim")
+$firstNames = @("Ryan", "Alice", "Becca", "Jason", "Mads", "Rise", "Maya", "Adachi", "Juliana", "Drake", "Scott")
+$lastNames  = @("Smith", "Derulo", "Mikkleson", "Gosling", "Jones", "Garcia", "Miller", "Kujikawa", "Lopez", "Wilson", "Pilgrim")
 
 #3. Convert the password so AD accepts it
 $securePassword = ConvertTo-SecureString $password -AsPlainText -Force
 
 #4. Loop to create the users
 for ($i = 1; $i -le $totalUsers; $i++) {
-    $First = Get-Random -InputObject $firstNames
-    $Last = Get-Random -InputObject $lastNames
+    $first = Get-Random -InputObject $firstNames
+    $last = Get-Random -InputObject $lastNames
     $username = "$First.$Last$i".ToLower()
 if (Get-ADUSer -Filter "SamAccountName -eq '$username'"){
     Write-Host "Skipping $username (already exists)" -ForegroundColor Green
     }else {
     $userParams = @{
-               Name = "$First $Last $i"
-               GivenName = $First 
-               Surname = $Last 
-               SamAccountName = $username 
-               AccountPassword = $securePassword 
-               Path = $ouPath 
-               Enabled = $true 
-               ChangePasswordAtLogon = $true
+               name = "$First $Last $i"
+               givenName = $First 
+               surname = $Last 
+               samAccountName = $username 
+               accountPassword = $securePassword 
+               path = $ouPath 
+               enabled = $true 
+               changePasswordAtLogon = $true
                }
         New-ADUser @userParams
 }
