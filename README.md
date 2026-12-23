@@ -27,7 +27,7 @@ Virtualized Windows Server 2019 Active Directory &amp with a Windows 10 home lab
 - **Resolution:** Removed the inaccessible virtual hard disk attachment and configured a replacement virtual disk for OS installation.
 - **Skills Demonstrated:** PowerShell fundamentals, file system navigation, file path verification, error analysis, and virtual storage management.
 - 
-## Command-Line Tools Used for Troubleshooting
+## PowerShell Commands Used for Troubleshooting
 **Verified whether the virtual hard disk existed at its expected location:**
 ```powershell
 Test-Path "C:\Users\<username>\VirtualBox VMs\ITHomeLab\ITHomeLab.vdi"
