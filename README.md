@@ -10,8 +10,8 @@ Virtualized Windows Server 2019 Active Directory with a Windows 10 home lab buil
 ## Key Configurations and Tasks
 * **Active Directory Domain Services (AD DS):** Promoted Windows Server 2019 to a Domain Controller and configured DNS forwarders and domain resolution.
 * **Organizational Structure:** Created Organizational Units (OUs), including `OU=_EMPLOYEES`, and organized domain users and security groups.
-* **Bulk User Provisioning (PowerShell):** Wrote my own PowerShell script (adapted from Josh Madakor's [AD_PS](https://github.com/joshmadakor1/AD_PS) repository) to automatically generate 25 test user accounts in AD with temporary passwords and `-ChangePasswordAtLogon` enabled.
-* **Automated OU Sorting (PowerShell):** Built a PowerShell script using `Move-ADObject` and `Set-ADUser` to distribute 25 users from `OU=_EMPLOYEES` evenly into five department OUs in `OU=_OU` (IT, Marketing, Sales, Management, Accounting) while updating each user's `Department` attribute.
+* **Bulk User Provisioning (PowerShell):** Wrote my own PowerShell script ([`generateUsers.ps1`](https://github.com/alicenguyen107949-lgtm/active-directory-VM/blob/main/generateUsers.ps1)) (adapted from Josh Madakor's [AD_PS](https://github.com/joshmadakor1/AD_PS) repository) to automatically generate 25 test user accounts in AD with temporary passwords and `-ChangePasswordAtLogon` enabled.
+* **Automated OU Sorting (PowerShell):** Built a PowerShell script ([`organization.ps1`](https://github.com/alicenguyen107949-lgtm/active-directory-virtualbox/blob/main/organization.ps1)) using `Move-ADObject` and `Set-ADUser` to distribute 25 users from `OU=_EMPLOYEES` evenly into five department OUs in `OU=_OU` (IT, Marketing, Sales, Management, Accounting) while updating each user's `Department` attribute.
   
     <img width="474" height="328" alt="Screenshot 2026-12-23 123543" src="https://github.com/user-attachments/assets/45438a0e-24c7-4823-8462-8c44b89edd3a" />
   <img width="440" height="203" alt="Screenshot 2026-12-23 123633" src="https://github.com/user-attachments/assets/654f0e0e-dbec-45ad-98fb-2f614a96ed91" />
