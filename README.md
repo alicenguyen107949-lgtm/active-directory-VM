@@ -11,12 +11,18 @@ Virtualized Windows Server 2019 Active Directory with a Windows 10 home lab buil
 * **Active Directory Domain Services (AD DS):** Promoted Windows Server 2019 to a Domain Controller and configured DNS forwarders and domain resolution.
 * **Organizational Structure:** Created Organizational Units (OUs), including `OU=_EMPLOYEES`, and organized domain users and security groups.
 * **Bulk User Provisioning (PowerShell):** Wrote my own PowerShell script (adapted from Josh Madakor's [AD_PS](https://github.com/joshmadakor1/AD_PS) repository) to automatically generate 25 test user accounts in AD with temporary passwords and `-ChangePasswordAtLogon` enabled.
-* **Automated OU Sorting (PowerShell):** Built a PowerShell script using `Move-ADObject` and `Set-ADUser` to evenly distribute the 25 users from `OU=_EMPLOYEES` into five department OUs under `OU=_OU` (IT, Marketing, Sales, Management, Accounting) + updating each user's `Department` attribute.
+* **Automated OU Sorting (PowerShell):** Built a PowerShell script using `Move-ADObject` and `Set-ADUser` to distribute the 25 users from `OU=_EMPLOYEES` evenly into five department OUs in `OU=_OU` (IT, Marketing, Sales, Management, Accounting) + updating each user's `Department` attribute.
   
     <img width="474" height="328" alt="Screenshot 2026-12-23 123543" src="https://github.com/user-attachments/assets/45438a0e-24c7-4823-8462-8c44b89edd3a" />
   <img width="440" height="203" alt="Screenshot 2026-12-23 123633" src="https://github.com/user-attachments/assets/654f0e0e-dbec-45ad-98fb-2f614a96ed91" />
 
-* **Group Policy Objects (GPOs):** Configured and applied basic security and user policies to the domain-joined Windows 10 client.
+* **Group Policy Objects (GPOs):** Configured password requirements and account lockout policies to improve domain security. Tested the policies by changing passwords, attempting failed logins, and unlocking user accounts.
+  
+<img width="393" height="412" alt="Screenshot 2026-12-24 021846" src="https://github.com/user-attachments/assets/055e02d3-8789-448b-beb4-e2456c119f07" />
+<img width="390" height="397" alt="Screenshot 2026-12-24 021637" src="https://github.com/user-attachments/assets/027ec4b3-6119-4b67-84ac-b0e5d40e9568" />
+<img width="386" height="190" alt="Screenshot 2026-12-24 023017" src="https://github.com/user-attachments/assets/2e68b438-e2b8-4f37-8c6b-57255307deeb" />
+
+
 * **Simulated IT Help Desk Scenarios:** Practiced account lockouts, password resets, group membership changes, and network connectivity checks (`ping`, `ipconfig`, `nslookup`).
 
 ## Troubleshooting Highlight #1: Hyper-V / VBS Conflict on Windows Home
